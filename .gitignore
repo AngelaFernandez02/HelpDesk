@@ -22,3 +22,6 @@ db.sqlite3
 # Sistema operativo
 .DS_Store
 Thumbs.db
+
+db_respaldo.sqlite3
+respaldo.json
