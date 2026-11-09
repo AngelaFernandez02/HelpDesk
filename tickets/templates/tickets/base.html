@@ -1,0 +1,440 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block titulo %}HelpDesk | Soporte TI{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        :root {
+            --naranja: #e68a00;
+            --naranja-hover: #cc7900;
+            --oscuro: #252b36;
+            --fondo: #f5f6fa;
+            --texto: #343a40;
+            --sidebar-width: 255px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--fondo);
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: var(--texto);
+        }
+
+        /* ESTRUCTURA PRINCIPAL */
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* MENÚ LATERAL */
+
+        .sidebar {
+            width: var(--sidebar-width);
+            min-width: var(--sidebar-width);
+            min-height: 100vh;
+            background-color: var(--oscuro);
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 1000;
+            box-shadow: 3px 0 15px rgba(0,0,0,.08);
+        }
+
+        .sidebar-header {
+            padding: 27px 23px;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+
+        .logo-icon {
+            width: 43px;
+            height: 43px;
+            background-color: var(--naranja);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            color: white;
+        }
+
+        .sidebar-header h4 {
+            font-size: 19px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .sidebar-header small {
+            color: #aeb5c0;
+            font-size: 12px;
+        }
+
+        .menu-label {
+            color: #89919e;
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.3px;
+            padding: 25px 23px 10px;
+        }
+
+        .sidebar-menu {
+            padding: 0 12px;
+            flex: 1;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #cbd0d8;
+            text-decoration: none;
+            padding: 12px 14px;
+            margin-bottom: 5px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all .2s ease;
+        }
+
+        .sidebar a i {
+            font-size: 17px;
+            width: 21px;
+            text-align: center;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.activo {
+            background-color: rgba(230,138,0,.16);
+            color: #ffad32;
+        }
+
+        .sidebar-footer {
+            padding: 18px;
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+
+        .usuario-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .usuario-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background-color: #414b5b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .usuario-info small {
+            color: #aeb5c0;
+            display: block;
+        }
+
+        .btn-salir {
+            width: 100%;
+            border: 1px solid rgba(255,255,255,.15);
+            border-radius: 8px;
+            color: #d5d9df;
+            padding: 9px;
+            background: transparent;
+            font-size: 13px;
+            text-align: left;
+        }
+
+        .btn-salir:hover {
+            background-color: #dc3545;
+            border-color: #dc3545;
+            color: white;
+        }
+
+        /* CONTENIDO */
+
+        .contenido {
+            flex: 1;
+            min-width: 0;
+            margin-left: var(--sidebar-width);
+            padding: 30px;
+        }
+
+        .contenido-principal {
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        /* TARJETAS */
+
+        .tarjeta {
+            background: white;
+            border: none;
+            border-radius: 13px;
+            box-shadow: 0 3px 15px rgba(0,0,0,.04);
+        }
+
+        .card {
+            border-radius: 13px;
+        }
+
+        .card-header {
+            background-color: white;
+            border-bottom: 1px solid #edf0f3;
+        }
+
+        /* BOTONES */
+
+        .btn-primary {
+            background-color: var(--naranja);
+            border-color: var(--naranja);
+        }
+
+        .btn-primary:hover,
+        .btn-primary:focus {
+            background-color: var(--naranja-hover);
+            border-color: var(--naranja-hover);
+        }
+
+        /* TABLAS */
+
+        .table {
+            vertical-align: middle;
+        }
+
+        .table thead th {
+            color: #737b88;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            white-space: nowrap;
+            background-color: #f8f9fb;
+        }
+
+        .table tbody td {
+            font-size: 13px;
+        }
+
+        /* FORMULARIOS */
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            padding: 10px 12px;
+            border-color: #dfe3e8;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--naranja);
+            box-shadow: 0 0 0 .2rem rgba(230,138,0,.13);
+        }
+
+        /* MENSAJES */
+
+        .alert {
+            border: none;
+            border-radius: 10px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 75px;
+                min-width: 75px;
+            }
+
+            .sidebar-header {
+                padding: 20px 15px;
+            }
+
+            .sidebar-header h4,
+            .sidebar-header small,
+            .menu-label,
+            .sidebar a span,
+            .usuario-info div,
+            .btn-salir span {
+                display: none;
+            }
+
+            .sidebar a {
+                justify-content: center;
+                padding: 14px 5px;
+            }
+
+            .sidebar a i {
+                font-size: 20px;
+            }
+
+            .sidebar-footer {
+                padding: 10px;
+            }
+
+            .usuario-info {
+                justify-content: center;
+            }
+
+            .btn-salir {
+                text-align: center;
+            }
+
+            .contenido {
+                margin-left: 75px;
+                padding: 18px 12px;
+            }
+        }
+    </style>
+
+    {% block estilos %}{% endblock %}
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- MENÚ LATERAL -->
+    <aside class="sidebar">
+
+        <div class="sidebar-header">
+            <div class="d-flex align-items-center gap-3">
+                <div class="logo-icon">
+                    <i class="bi bi-headset"></i>
+                </div>
+
+                <div>
+                    <h4>HELPDESK</h4>
+                    <small>Sistema de soporte TI</small>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+
+            <div class="menu-label">Principal</div>
+
+            <a href="{% url 'inicio' %}">
+                <i class="bi bi-grid-1x2"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <div class="menu-label">Incidencias</div>
+
+            <a href="{% url 'mis_incidencias' %}">
+                <i class="bi bi-ticket-perforated"></i>
+                <span>Mis incidencias</span>
+            </a>
+
+            <a href="{% url 'registrar_ticket' %}">
+                <i class="bi bi-plus-circle"></i>
+                <span>Registrar incidencia</span>
+            </a>
+
+            <a href="{% url 'mis_tickets_asignados' %}">
+                <i class="bi bi-clipboard-check"></i>
+                <span>Mis tickets asignados</span>
+            </a>
+
+            {% if request.user.is_superuser or request.user.groups.all.0.name == 'Administrador' %}
+
+                <div class="menu-label">Administración</div>
+
+                <a href="{% url 'todas_incidencias' %}">
+                    <i class="bi bi-clipboard-data"></i>
+                    <span>Administrar incidencias</span>
+                </a>
+
+                <a href="{% url 'usuarios' %}">
+                    <i class="bi bi-people"></i>
+                    <span>Usuarios</span>
+                </a>
+
+            {% endif %}
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <div class="usuario-info">
+                <div class="usuario-avatar">
+                    <i class="bi bi-person"></i>
+                </div>
+
+                <div>
+                    <strong>{{ request.user.username }}</strong>
+                    <small>Usuario del sistema</small>
+                </div>
+            </div>
+
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+
+                <button type="submit" class="btn-salir">
+                    <i class="bi bi-box-arrow-left me-2"></i>
+                    <span>Cerrar sesión</span>
+                </button>
+            </form>
+
+        </div>
+
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="contenido">
+
+        <div class="contenido-principal">
+
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm"
+                         role="alert">
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Cerrar">
+                        </button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+
+            {% block contenido %}
+            {% endblock %}
+
+        </div>
+
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

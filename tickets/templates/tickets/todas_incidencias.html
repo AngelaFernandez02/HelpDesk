@@ -1,0 +1,649 @@
+
+{% extends 'tickets/base.html' %}
+
+{% block contenido %}
+
+<style>
+    .incidencias-container {
+        max-width: 1500px;
+        margin: 0 auto;
+    }
+
+    .page-title {
+        font-weight: 700;
+        color: #252525;
+        letter-spacing: -0.5px;
+    }
+
+    .page-subtitle {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .panel-card {
+        background: #fff;
+        border: none;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+    }
+
+    .filter-card {
+        padding: 22px;
+    }
+
+    .filter-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 18px;
+    }
+
+    .filter-title i {
+        color: #e68a00;
+        margin-right: 7px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #444;
+        margin-bottom: 7px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #e2e2e2;
+        border-radius: 8px;
+        padding: 10px 12px;
+        font-size: 13px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #e68a00;
+        box-shadow: 0 0 0 3px rgba(230, 138, 0, 0.12);
+    }
+
+    .btn-search {
+        background: #e68a00;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        padding: 10px 17px;
+    }
+
+    .btn-search:hover {
+        background: #cc7900;
+        color: white;
+    }
+
+    .btn-clear {
+        border-radius: 8px;
+        font-size: 13px;
+        padding: 10px 15px;
+    }
+
+    .table-card {
+        overflow: hidden;
+    }
+
+    .table-header {
+        padding: 20px 22px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .table-header h6 {
+        font-size: 15px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 3px;
+    }
+
+    .table-header p {
+        font-size: 12px;
+        color: #888;
+        margin-bottom: 0;
+    }
+
+    .table {
+        margin-bottom: 0;
+        white-space: nowrap;
+    }
+
+    .table thead th {
+        background: #fafafa;
+        color: #777;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .4px;
+        padding: 15px 13px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .table tbody td {
+        padding: 15px 13px;
+        font-size: 13px;
+        color: #555;
+        border-bottom: 1px solid #f1f1f1;
+    }
+
+    .table tbody tr:hover {
+        background: #fffaf2;
+    }
+
+    .ticket-id {
+        color: #d17c00;
+        font-weight: 700;
+    }
+
+    .ticket-title {
+        font-weight: 600;
+        color: #333;
+        max-width: 190px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .user-name {
+        font-weight: 500;
+        color: #444;
+    }
+
+    .badge-status,
+    .badge-priority {
+        display: inline-block;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .status-abierto {
+        background: #fff0d6;
+        color: #b96d00;
+    }
+
+    .status-proceso {
+        background: #e6f1ff;
+        color: #2463a6;
+    }
+
+    .status-resuelto {
+        background: #e3f5e9;
+        color: #238347;
+    }
+
+    .status-cerrado {
+        background: #eeeeee;
+        color: #666;
+    }
+
+    .priority-baja {
+        background: #e3f5e9;
+        color: #238347;
+    }
+
+    .priority-media {
+        background: #fff4d9;
+        color: #a87900;
+    }
+
+    .priority-alta {
+        background: #ffe9d9;
+        color: #c45b19;
+    }
+
+    .priority-urgente {
+        background: #ffe2e2;
+        color: #c62828;
+    }
+
+    .status-select {
+        min-width: 125px;
+        font-size: 12px;
+        padding: 7px 9px;
+        border-radius: 7px;
+        margin-top: 8px;
+    }
+
+    .technician-name {
+        color: #27834d;
+        font-weight: 600;
+        font-size: 12px;
+    }
+
+    .unassigned {
+        color: #999;
+        font-size: 12px;
+    }
+
+    .btn-assign {
+        border: 1px solid #e68a00;
+        color: #c77a00;
+        background: #fff;
+        border-radius: 7px;
+        padding: 6px 10px;
+        font-size: 11px;
+        font-weight: 600;
+        margin-top: 8px;
+        transition: .2s;
+    }
+
+    .btn-assign:hover {
+        background: #e68a00;
+        color: white;
+    }
+
+    .date-text {
+        font-size: 12px;
+        color: #777;
+    }
+
+    .empty-state {
+        padding: 55px 20px !important;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .empty-state i {
+        font-size: 38px;
+        color: #e6b76f;
+        display: block;
+        margin-bottom: 12px;
+    }
+
+    .empty-state strong {
+        display: block;
+        color: #444;
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+
+    .empty-state span {
+        color: #999;
+        font-size: 12px;
+    }
+
+    @media (max-width: 768px) {
+        .filter-card {
+            padding: 17px;
+        }
+
+        .table-header {
+            padding: 17px;
+        }
+    }
+</style>
+
+<div class="container-fluid incidencias-container">
+
+    <!-- ENCABEZADO -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <h2 class="page-title mb-1">Administrar incidencias</h2>
+            <p class="page-subtitle mb-0">
+                Consulta, supervisa y administra todas las incidencias del sistema.
+            </p>
+        </div>
+
+        <span class="badge rounded-pill px-3 py-2"
+              style="background:#fff0d6; color:#b96d00; font-size:12px;">
+            <i class="bi bi-ticket-detailed me-1"></i>
+            Gestión de tickets
+        </span>
+
+    </div>
+
+    <!-- BUSCADOR Y FILTROS -->
+    <form method="GET" class="panel-card filter-card mb-4">
+
+        <h6 class="filter-title">
+            <i class="bi bi-funnel"></i>
+            Buscar y filtrar incidencias
+        </h6>
+
+        <div class="row g-3 align-items-end">
+
+            <div class="col-lg-4 col-md-6">
+                <label class="form-label">Buscar incidencia</label>
+
+                <div class="input-group">
+                    <span class="input-group-text bg-white"
+                          style="border-color:#e2e2e2; border-radius:8px 0 0 8px;">
+                        <i class="bi bi-search text-muted"></i>
+                    </span>
+
+                    <input
+                        type="text"
+                        name="buscar"
+                        class="form-control"
+                        style="border-radius:0 8px 8px 0;"
+                        placeholder="Título, descripción o usuario..."
+                        value="{{ busqueda }}">
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Estado</label>
+
+                <select name="estado" class="form-select">
+
+                    <option value="">Todos los estados</option>
+
+                    <option value="ABIERTO"
+                        {% if estado_seleccionado == 'ABIERTO' %}selected{% endif %}>
+                        Abierto
+                    </option>
+
+                    <option value="EN_PROCESO"
+                        {% if estado_seleccionado == 'EN_PROCESO' %}selected{% endif %}>
+                        En proceso
+                    </option>
+
+                    <option value="RESUELTO"
+                        {% if estado_seleccionado == 'RESUELTO' %}selected{% endif %}>
+                        Resuelto
+                    </option>
+
+                    <option value="CERRADO"
+                        {% if estado_seleccionado == 'CERRADO' %}selected{% endif %}>
+                        Cerrado
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <label class="form-label">Prioridad</label>
+
+                <select name="prioridad" class="form-select">
+
+                    <option value="">Todas las prioridades</option>
+
+                    <option value="BAJA"
+                        {% if prioridad_seleccionada == 'BAJA' %}selected{% endif %}>
+                        Baja
+                    </option>
+
+                    <option value="MEDIA"
+                        {% if prioridad_seleccionada == 'MEDIA' %}selected{% endif %}>
+                        Media
+                    </option>
+
+                    <option value="ALTA"
+                        {% if prioridad_seleccionada == 'ALTA' %}selected{% endif %}>
+                        Alta
+                    </option>
+
+                    <option value="URGENTE"
+                        {% if prioridad_seleccionada == 'URGENTE' %}selected{% endif %}>
+                        Urgente
+                    </option>
+
+                </select>
+            </div>
+
+            <div class="col-lg-2 col-md-6 d-flex gap-2">
+
+                <button type="submit" class="btn btn-search flex-grow-1">
+                    <i class="bi bi-search me-1"></i>
+                    Buscar
+                </button>
+
+                <a href="{% url 'todas_incidencias' %}"
+                   class="btn btn-outline-secondary btn-clear"
+                   title="Limpiar filtros">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <!-- TABLA -->
+    <div class="panel-card table-card">
+
+        <div class="table-header d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <div>
+                <h6>Listado de incidencias</h6>
+                <p>Consulta el estado y la asignación de cada ticket.</p>
+            </div>
+
+            <span class="badge rounded-pill"
+                  style="background:#f3f3f3; color:#666; padding:8px 12px;">
+                <i class="bi bi-list-ul me-1"></i>
+                Registros
+            </span>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Incidencia</th>
+                        <th>Usuario</th>
+                        <th>Categoría</th>
+                        <th>Prioridad</th>
+                        <th>Estado</th>
+                        <th>Asignado a</th>
+                        <th>Fecha de registro</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for incidencia in incidencias %}
+
+                    <tr>
+
+                        <!-- ID -->
+                        <td>
+                            <span class="ticket-id">
+                                #{{ incidencia.id }}
+                            </span>
+                        </td>
+
+                        <!-- TÍTULO -->
+                        <td>
+                            <div class="ticket-title"
+                                 title="{{ incidencia.titulo }}">
+                                {{ incidencia.titulo }}
+                            </div>
+                        </td>
+
+                        <!-- USUARIO -->
+                        <td>
+                            <span class="user-name">
+                                <i class="bi bi-person-circle me-1 text-muted"></i>
+                                {{ incidencia.creado_por.username }}
+                            </span>
+                        </td>
+
+                        <!-- CATEGORÍA -->
+                        <td>
+                            {{ incidencia.categoria }}
+                        </td>
+
+                        <!-- PRIORIDAD -->
+                        <td>
+
+                            {% if incidencia.prioridad == 'BAJA' %}
+                                <span class="badge-priority priority-baja">
+                                    Baja
+                                </span>
+
+                            {% elif incidencia.prioridad == 'MEDIA' %}
+                                <span class="badge-priority priority-media">
+                                    Media
+                                </span>
+
+                            {% elif incidencia.prioridad == 'ALTA' %}
+                                <span class="badge-priority priority-alta">
+                                    Alta
+                                </span>
+
+                            {% elif incidencia.prioridad == 'URGENTE' %}
+                                <span class="badge-priority priority-urgente">
+                                    Urgente
+                                </span>
+
+                            {% else %}
+                                <span class="badge-priority priority-media">
+                                    {{ incidencia.get_prioridad_display }}
+                                </span>
+                            {% endif %}
+
+                        </td>
+
+                        <!-- ESTADO -->
+                        <td>
+
+                            {% if incidencia.estado == 'ABIERTO' %}
+                                <span class="badge-status status-abierto">
+                                    Abierto
+                                </span>
+
+                            {% elif incidencia.estado == 'EN_PROCESO' %}
+                                <span class="badge-status status-proceso">
+                                    En proceso
+                                </span>
+
+                            {% elif incidencia.estado == 'RESUELTO' %}
+                                <span class="badge-status status-resuelto">
+                                    Resuelto
+                                </span>
+
+                            {% elif incidencia.estado == 'CERRADO' %}
+                                <span class="badge-status status-cerrado">
+                                    Cerrado
+                                </span>
+
+                            {% else %}
+                                <span class="badge-status status-cerrado">
+                                    {{ incidencia.get_estado_display }}
+                                </span>
+                            {% endif %}
+
+                            <form method="POST"
+                                  action="{% url 'cambiar_estado' incidencia.id %}">
+
+                                {% csrf_token %}
+
+                                <select name="estado"
+                                        class="form-select form-select-sm status-select"
+                                        onchange="this.form.submit()">
+
+                                    <option value="ABIERTO"
+                                        {% if incidencia.estado == 'ABIERTO' %}selected{% endif %}>
+                                        Abierto
+                                    </option>
+
+                                    <option value="EN_PROCESO"
+                                        {% if incidencia.estado == 'EN_PROCESO' %}selected{% endif %}>
+                                        En proceso
+                                    </option>
+
+                                    <option value="RESUELTO"
+                                        {% if incidencia.estado == 'RESUELTO' %}selected{% endif %}>
+                                        Resuelto
+                                    </option>
+
+                                    <option value="CERRADO"
+                                        {% if incidencia.estado == 'CERRADO' %}selected{% endif %}>
+                                        Cerrado
+                                    </option>
+
+                                </select>
+
+                            </form>
+
+                        </td>
+
+                        <!-- TÉCNICO ASIGNADO -->
+                        <td>
+
+                            {% if incidencia.asignado_a %}
+
+                                <div class="technician-name">
+                                    <i class="bi bi-person-check-fill me-1"></i>
+                                    {{ incidencia.asignado_a.username }}
+                                </div>
+
+                            {% else %}
+
+                                <div class="unassigned">
+                                    <i class="bi bi-person-dash me-1"></i>
+                                    Sin asignar
+                                </div>
+
+                            {% endif %}
+
+                            <a href="{% url 'asignar_tecnico' incidencia.id %}"
+                               class="btn btn-assign">
+
+                                {% if incidencia.asignado_a %}
+                                    <i class="bi bi-arrow-repeat me-1"></i>
+                                    Cambiar técnico
+                                {% else %}
+                                    <i class="bi bi-person-plus me-1"></i>
+                                    Asignar técnico
+                                {% endif %}
+
+                            </a>
+
+                        </td>
+
+                        <!-- FECHA -->
+                        <td>
+                            <span class="date-text">
+                                <i class="bi bi-calendar3 me-1"></i>
+                                {{ incidencia.fecha_creacion|date:"d/m/Y" }}
+                                <br>
+                                <small class="text-muted">
+                                    {{ incidencia.fecha_creacion|date:"H:i" }} h
+                                </small>
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="empty-state">
+
+                            <i class="bi bi-inbox"></i>
+
+                            <strong>No se encontraron incidencias</strong>
+
+                            <span>
+                                No existen registros que coincidan con los filtros seleccionados.
+                            </span>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

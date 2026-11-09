@@ -1,0 +1,350 @@
+
+{% extends 'tickets/base.html' %}
+
+{% block titulo %}Editar usuario{% endblock %}
+
+{% block contenido %}
+
+<div class="container-fluid px-2">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+
+        <div>
+            <div class="d-flex align-items-center gap-2 mb-2">
+                <span class="text-muted small">Help Desk</span>
+                <i class="bi bi-chevron-right text-muted small"></i>
+                <span class="text-muted small">Usuarios</span>
+                <i class="bi bi-chevron-right text-muted small"></i>
+                <span class="small fw-semibold" style="color:#e68a00;">
+                    Editar usuario
+                </span>
+            </div>
+
+            <h2 class="fw-bold mb-1">Editar usuario</h2>
+
+            <p class="text-muted mb-0">
+                Actualiza la información y los permisos de la cuenta.
+            </p>
+        </div>
+
+        <a href="{% url 'usuarios' %}"
+           class="btn btn-light border px-3 py-2">
+            <i class="bi bi-arrow-left me-2"></i>
+            Regresar
+        </a>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Formulario -->
+        <div class="col-lg-8">
+
+            <div class="card border-0 shadow-sm"
+                 style="border-radius:12px;">
+
+                <div class="card-body p-4">
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        <!-- Información de cuenta -->
+                        <div class="d-flex align-items-center gap-3 mb-4">
+
+                            <div class="rounded-3 d-flex align-items-center justify-content-center"
+                                 style="width:44px;height:44px;background:#fff2df;color:#e68a00;">
+                                <i class="bi bi-person-lock fs-4"></i>
+                            </div>
+
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    Información de acceso
+                                </h5>
+                                <small class="text-muted">
+                                    Datos utilizados para ingresar al sistema.
+                                </small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Nombre de usuario
+                                </label>
+
+                                {{ formulario.username }}
+
+                                {% if formulario.username.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ formulario.username.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Correo electrónico
+                                </label>
+
+                                {{ formulario.email }}
+
+                                {% if formulario.email.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ formulario.email.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <hr class="my-4 opacity-25">
+
+
+                        <!-- Información personal -->
+                        <div class="d-flex align-items-center gap-3 mb-4">
+
+                            <div class="rounded-3 d-flex align-items-center justify-content-center"
+                                 style="width:44px;height:44px;background:#fff2df;color:#e68a00;">
+                                <i class="bi bi-person-vcard fs-4"></i>
+                            </div>
+
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    Información personal
+                                </h5>
+                                <small class="text-muted">
+                                    Datos de identificación del usuario.
+                                </small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Nombre
+                                </label>
+
+                                {{ formulario.first_name }}
+
+                                {% if formulario.first_name.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ formulario.first_name.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+
+                            <div class="col-md-6">
+
+                                <label class="form-label fw-semibold">
+                                    Apellidos
+                                </label>
+
+                                {{ formulario.last_name }}
+
+                                {% if formulario.last_name.errors %}
+                                    <div class="text-danger small mt-1">
+                                        {{ formulario.last_name.errors }}
+                                    </div>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+
+                        <hr class="my-4 opacity-25">
+
+
+                        <!-- Rol -->
+                        <div class="d-flex align-items-center gap-3 mb-4">
+
+                            <div class="rounded-3 d-flex align-items-center justify-content-center"
+                                 style="width:44px;height:44px;background:#fff2df;color:#e68a00;">
+                                <i class="bi bi-shield-lock fs-4"></i>
+                            </div>
+
+                            <div>
+                                <h5 class="fw-bold mb-1">
+                                    Permisos y roles
+                                </h5>
+                                <small class="text-muted">
+                                    Define el nivel de acceso al sistema.
+                                </small>
+                            </div>
+
+                        </div>
+
+
+                        <div class="mb-3">
+
+                            <label class="form-label fw-semibold">
+                                Rol del usuario
+                            </label>
+
+                            {{ formulario.grupo }}
+
+                            {% if formulario.grupo.errors %}
+                                <div class="text-danger small mt-1">
+                                    {{ formulario.grupo.errors }}
+                                </div>
+                            {% endif %}
+
+                            <div class="form-text">
+                                <i class="bi bi-info-circle me-1"></i>
+                                El rol determina las funciones a las que tendrá acceso el usuario.
+                            </div>
+
+                        </div>
+
+
+                        <hr class="my-4 opacity-25">
+
+
+                        <!-- Botones -->
+                        <div class="d-flex justify-content-end flex-wrap gap-2">
+
+                            <a href="{% url 'usuarios' %}"
+                               class="btn btn-light border px-4">
+                                Cancelar
+                            </a>
+
+                            <button type="submit"
+                                    class="btn text-white px-4"
+                                    style="background:#e68a00;border-color:#e68a00;">
+
+                                <i class="bi bi-check2-circle me-2"></i>
+                                Guardar cambios
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Panel lateral -->
+        <div class="col-lg-4">
+
+            <!-- Usuario actual -->
+            <div class="card border-0 shadow-sm mb-4"
+                 style="border-radius:12px;">
+
+                <div class="card-body p-4">
+
+                    <h6 class="fw-bold mb-4">
+                        <i class="bi bi-person-circle me-2"
+                           style="color:#e68a00;"></i>
+                        Usuario seleccionado
+                    </h6>
+
+                    <div class="text-center mb-4">
+
+                        <div class="rounded-circle mx-auto d-flex align-items-center justify-content-center mb-3"
+                             style="width:75px;height:75px;background:#fff2df;color:#e68a00;">
+
+                            <i class="bi bi-person-fill fs-1"></i>
+
+                        </div>
+
+                        <h5 class="fw-bold mb-1">
+                            {{ usuario.get_full_name|default:usuario.username }}
+                        </h5>
+
+                        <p class="text-muted small mb-0">
+                            @{{ usuario.username }}
+                        </p>
+
+                    </div>
+
+                    <hr class="opacity-25">
+
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">
+                            Correo electrónico
+                        </small>
+
+                        <span class="fw-semibold text-break">
+                            {{ usuario.email|default:"Sin correo registrado" }}
+                        </span>
+                    </div>
+
+                    <div>
+                        <small class="text-muted d-block mb-1">
+                            Estado de la cuenta
+                        </small>
+
+                        {% if usuario.is_active %}
+                            <span class="badge rounded-pill px-3 py-2"
+                                  style="background:#e2f5e9;color:#21804a;">
+                                <i class="bi bi-check-circle me-1"></i>
+                                Activa
+                            </span>
+                        {% else %}
+                            <span class="badge rounded-pill px-3 py-2"
+                                  style="background:#fde8e8;color:#c62828;">
+                                <i class="bi bi-x-circle me-1"></i>
+                                Inactiva
+                            </span>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+
+
+            <!-- Información -->
+            <div class="card border-0 shadow-sm"
+                 style="border-radius:12px;background:#fffaf3;">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex gap-3">
+
+                        <i class="bi bi-lightbulb fs-4"
+                           style="color:#e68a00;"></i>
+
+                        <div>
+                            <h6 class="fw-bold mb-2">
+                                Recomendación
+                            </h6>
+
+                            <p class="text-muted small mb-0"
+                               style="line-height:1.7;">
+                                Verifica que los datos sean correctos antes de guardar. Recuerda que modificar el rol puede cambiar los permisos de acceso al sistema.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

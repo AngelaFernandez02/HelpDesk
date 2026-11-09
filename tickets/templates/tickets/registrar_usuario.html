@@ -1,0 +1,399 @@
+
+{% extends 'tickets/base.html' %}
+
+{% block contenido %}
+
+<style>
+    .registro-container {
+        max-width: 1150px;
+        margin: 0 auto;
+    }
+
+    .page-title {
+        font-weight: 700;
+        color: #252525;
+        letter-spacing: -0.5px;
+    }
+
+    .page-subtitle {
+        color: #777;
+        font-size: 14px;
+    }
+
+    .registro-card {
+        border: none;
+        border-radius: 14px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+    }
+
+    .registro-card .card-body {
+        padding: 30px;
+    }
+
+    .section-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 18px;
+    }
+
+    .section-title i {
+        color: #e68a00;
+        margin-right: 8px;
+    }
+
+    .form-label {
+        font-size: 13px;
+        font-weight: 600;
+        color: #444;
+        margin-bottom: 7px;
+    }
+
+    .form-control,
+    .form-select {
+        border: 1px solid #e2e2e2;
+        border-radius: 8px;
+        padding: 11px 13px;
+        font-size: 14px;
+        transition: all 0.2s ease;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #e68a00;
+        box-shadow: 0 0 0 3px rgba(230, 138, 0, 0.12);
+    }
+
+    .form-control::placeholder {
+        color: #aaa;
+    }
+
+    .field-errors {
+        color: #dc3545;
+        font-size: 12px;
+        margin-top: 5px;
+    }
+
+    .field-errors ul {
+        padding-left: 18px;
+        margin-bottom: 0;
+    }
+
+    .btn-register {
+        background: #e68a00;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        padding: 11px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .btn-register:hover {
+        background: #cc7900;
+        color: white;
+        transform: translateY(-1px);
+    }
+
+    .btn-cancel {
+        border-radius: 8px;
+        padding: 11px 22px;
+        font-size: 14px;
+        font-weight: 500;
+    }
+
+    .info-card {
+        background: #fffaf2;
+        border: 1px solid #f5e5c9;
+        border-radius: 12px;
+        padding: 22px;
+        height: 100%;
+    }
+
+    .info-icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fff0d6;
+        color: #e68a00;
+        border-radius: 10px;
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .info-card h6 {
+        font-weight: 700;
+        color: #333;
+    }
+
+    .info-card p {
+        color: #777;
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .info-list {
+        padding: 0;
+        list-style: none;
+        margin-top: 20px;
+    }
+
+    .info-list li {
+        display: flex;
+        gap: 9px;
+        align-items: flex-start;
+        font-size: 13px;
+        color: #555;
+        margin-bottom: 13px;
+    }
+
+    .info-list i {
+        color: #e68a00;
+        margin-top: 2px;
+    }
+
+    .required-note {
+        font-size: 12px;
+        color: #999;
+    }
+
+    @media (max-width: 768px) {
+        .registro-card .card-body {
+            padding: 20px;
+        }
+
+        .form-actions {
+            flex-direction: column;
+        }
+
+        .form-actions .btn {
+            width: 100%;
+        }
+    }
+</style>
+
+<div class="container-fluid registro-container">
+
+    <!-- Encabezado -->
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
+        <div>
+            <h2 class="page-title mb-1">Registrar usuario</h2>
+            <p class="page-subtitle mb-0">
+                Crea una nueva cuenta y configura sus permisos de acceso al sistema.
+            </p>
+        </div>
+
+        <div>
+            <span class="badge rounded-pill px-3 py-2"
+                  style="background:#fff0d6; color:#b96d00;">
+                <i class="bi bi-person-plus me-1"></i>
+                Nuevo usuario
+            </span>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Formulario principal -->
+        <div class="col-lg-8">
+
+            <div class="card registro-card">
+                <div class="card-body">
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {% if formulario.errors %}
+                            <div class="alert alert-danger border-0 rounded-3 mb-4">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-exclamation-circle-fill"></i>
+                                    <strong>Hay algunos errores en el formulario.</strong>
+                                </div>
+                                <small>Revisa los campos marcados antes de continuar.</small>
+                            </div>
+                        {% endif %}
+
+                        <!-- Información personal -->
+                        <div class="mb-4">
+                            <h6 class="section-title">
+                                <i class="bi bi-person-vcard"></i>
+                                Información personal
+                            </h6>
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Nombre</label>
+                                    {{ formulario.first_name }}
+                                    <div class="field-errors">
+                                        {{ formulario.first_name.errors }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Apellidos</label>
+                                    {{ formulario.last_name }}
+                                    <div class="field-errors">
+                                        {{ formulario.last_name.errors }}
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label">Correo electrónico</label>
+                                    {{ formulario.email }}
+                                    <div class="field-errors">
+                                        {{ formulario.email.errors }}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Datos de acceso -->
+                        <div class="mb-4">
+                            <h6 class="section-title">
+                                <i class="bi bi-shield-lock"></i>
+                                Datos de acceso
+                            </h6>
+
+                            <div class="row g-3">
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Nombre de usuario</label>
+                                    {{ formulario.username }}
+                                    <div class="field-errors">
+                                        {{ formulario.username.errors }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Rol del usuario</label>
+                                    {{ formulario.grupo }}
+                                    <div class="field-errors">
+                                        {{ formulario.grupo.errors }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Contraseña</label>
+                                    {{ formulario.password1 }}
+                                    <div class="field-errors">
+                                        {{ formulario.password1.errors }}
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label">Confirmar contraseña</label>
+                                    {{ formulario.password2 }}
+                                    <div class="field-errors">
+                                        {{ formulario.password2.errors }}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <hr class="my-4">
+
+                        <!-- Acciones -->
+                        <div class="d-flex justify-content-end gap-2 form-actions">
+
+                            <a href="{% url 'inicio' %}"
+                               class="btn btn-outline-secondary btn-cancel">
+                                <i class="bi bi-x-lg me-1"></i>
+                                Cancelar
+                            </a>
+
+                            <button type="submit" class="btn btn-register">
+                                <i class="bi bi-person-check me-1"></i>
+                                Registrar usuario
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Panel informativo -->
+        <div class="col-lg-4">
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-info-circle"></i>
+                </div>
+
+                <h6>Información del registro</h6>
+
+                <p>
+                    Completa los datos del nuevo usuario para permitirle
+                    ingresar al sistema Help Desk.
+                </p>
+
+                <hr style="border-color:#eadcc5;">
+
+                <h6 class="small fw-bold mb-3">Consideraciones</h6>
+
+                <ul class="info-list">
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Utiliza un nombre de usuario único para cada cuenta.</span>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Registra un correo electrónico válido.</span>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Asigna el rol correspondiente según las funciones del usuario.</span>
+                    </li>
+
+                    <li>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>La contraseña y su confirmación deben coincidir.</span>
+                    </li>
+
+                </ul>
+
+                <div class="mt-4 p-3 rounded-3"
+                     style="background:#fff0d6;">
+
+                    <div class="d-flex gap-2 align-items-start">
+                        <i class="bi bi-shield-check"
+                           style="color:#c77b00; font-size:19px;"></i>
+
+                        <div>
+                            <strong class="d-block small" style="color:#805000;">
+                                Seguridad de la cuenta
+                            </strong>
+                            <small style="color:#8c6a37;">
+                                Asigna los permisos adecuados para proteger
+                                la información del sistema.
+                            </small>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

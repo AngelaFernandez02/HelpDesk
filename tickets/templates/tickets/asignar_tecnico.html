@@ -1,0 +1,53 @@
+
+{% extends 'tickets/base.html' %}
+
+{% block contenido %}
+
+<div class="container-fluid">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>Asignar técnico</h2>
+            <p class="text-muted">Selecciona al responsable de esta incidencia.</p>
+        </div>
+
+        <a href="{% url 'todas_incidencias' %}" class="btn btn-secondary">
+            Regresar
+        </a>
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body p-4">
+
+            <h5 class="mb-3">Incidencia #{{ ticket.id }}</h5>
+
+            <p><strong>Título:</strong> {{ ticket.titulo }}</p>
+            <p><strong>Descripción:</strong> {{ ticket.descripcion }}</p>
+            <p><strong>Prioridad:</strong> {{ ticket.get_prioridad_display }}</p>
+
+            <hr>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label">Técnico responsable</label>
+                    {{ formulario.tecnico }}
+                    
+                    {% for error in formulario.tecnico.errors %}
+                        <div class="text-danger small">{{ error }}</div>
+                    {% endfor %}
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Asignar técnico
+                </button>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

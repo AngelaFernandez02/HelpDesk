@@ -1,0 +1,368 @@
+
+{% extends 'tickets/base.html' %}
+
+{% block titulo %}
+Dashboard | Help Desk
+{% endblock %}
+
+{% block contenido %}
+
+<div class="container-fluid px-2">
+
+    <!-- Encabezado -->
+    <div class="mb-4">
+
+        <div class="d-flex align-items-center gap-2 mb-2">
+            <span class="text-muted small">Help Desk</span>
+            <i class="bi bi-chevron-right text-muted small"></i>
+            <span class="small fw-semibold" style="color:#e68a00;">
+                Dashboard
+            </span>
+        </div>
+
+        <h2 class="fw-bold mb-1">Panel de control</h2>
+
+        <p class="text-muted mb-0">
+            Consulta el resumen general y el estado de las incidencias del sistema.
+        </p>
+
+    </div>
+
+
+    <!-- Tarjetas estadísticas -->
+    <div class="row g-3 mb-4">
+
+        <!-- Abiertos -->
+        <div class="col-xl-4 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100"
+                 style="border-radius:12px;">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <p class="text-muted mb-2 small fw-semibold">
+                                TICKETS ABIERTOS
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                {{ tickets_abiertos }}
+                            </h2>
+
+                            <small class="text-muted">
+                                Pendientes de atención
+                            </small>
+                        </div>
+
+                        <div class="rounded-3 d-flex align-items-center justify-content-center"
+                             style="width:55px;height:55px;background:#fdeaea;color:#dc3545;">
+
+                            <i class="bi bi-exclamation-circle fs-3"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-3 pt-3 border-top">
+                        <span class="small text-danger">
+                            <i class="bi bi-circle-fill me-1"
+                               style="font-size:7px;"></i>
+                            Requieren atención
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- En proceso -->
+        <div class="col-xl-4 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100"
+                 style="border-radius:12px;">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <p class="text-muted mb-2 small fw-semibold">
+                                EN PROCESO
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                {{ tickets_proceso }}
+                            </h2>
+
+                            <small class="text-muted">
+                                Incidencias en atención
+                            </small>
+                        </div>
+
+                        <div class="rounded-3 d-flex align-items-center justify-content-center"
+                             style="width:55px;height:55px;background:#fff3dc;color:#d18a00;">
+
+                            <i class="bi bi-arrow-repeat fs-3"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-3 pt-3 border-top">
+                        <span class="small" style="color:#c18416;">
+                            <i class="bi bi-circle-fill me-1"
+                               style="font-size:7px;"></i>
+                            Atención en curso
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Resueltos -->
+        <div class="col-xl-4 col-md-6">
+
+            <div class="card border-0 shadow-sm h-100"
+                 style="border-radius:12px;">
+
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <div>
+                            <p class="text-muted mb-2 small fw-semibold">
+                                TICKETS RESUELTOS
+                            </p>
+
+                            <h2 class="fw-bold mb-0">
+                                {{ tickets_resueltos }}
+                            </h2>
+
+                            <small class="text-muted">
+                                Incidencias solucionadas
+                            </small>
+                        </div>
+
+                        <div class="rounded-3 d-flex align-items-center justify-content-center"
+                             style="width:55px;height:55px;background:#e3f5e9;color:#198754;">
+
+                            <i class="bi bi-check-circle fs-3"></i>
+
+                        </div>
+
+                    </div>
+
+                    <div class="mt-3 pt-3 border-top">
+                        <span class="small text-success">
+                            <i class="bi bi-circle-fill me-1"
+                               style="font-size:7px;"></i>
+                            Solución completada
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Incidencias recientes -->
+    <div class="card border-0 shadow-sm"
+         style="border-radius:12px;">
+
+        <div class="card-body p-4">
+
+            <!-- Encabezado de tabla -->
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+                <div class="d-flex align-items-center gap-3">
+
+                    <div class="rounded-3 d-flex align-items-center justify-content-center"
+                         style="width:45px;height:45px;background:#fff2df;color:#e68a00;">
+
+                        <i class="bi bi-ticket-detailed fs-4"></i>
+
+                    </div>
+
+                    <div>
+                        <h5 class="fw-bold mb-1">
+                            Incidencias recientes
+                        </h5>
+
+                        <small class="text-muted">
+                            Últimos tickets registrados en el sistema
+                        </small>
+                    </div>
+
+                </div>
+
+                <span class="badge rounded-pill px-3 py-2"
+                      style="background:#fff2df;color:#b66b00;">
+                    <i class="bi bi-list-ul me-1"></i>
+                    Actividad reciente
+                </span>
+
+            </div>
+
+
+            <!-- Tabla -->
+            <div class="table-responsive mt-4">
+
+                <table class="table table-hover align-middle mb-0">
+
+                    <thead style="background:#f8f9fa;">
+
+                        <tr>
+                            <th class="text-muted small fw-semibold py-3">
+                                ID
+                            </th>
+
+                            <th class="text-muted small fw-semibold py-3">
+                                ASUNTO
+                            </th>
+
+                            <th class="text-muted small fw-semibold py-3">
+                                PRIORIDAD
+                            </th>
+
+                            <th class="text-muted small fw-semibold py-3">
+                                ESTADO
+                            </th>
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for ticket in tickets_recientes %}
+
+                        <tr>
+
+                            <td>
+                                <span class="fw-semibold"
+                                      style="color:#e68a00;">
+                                    #{{ ticket.id }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="fw-semibold">
+                                    {{ ticket.titulo }}
+                                </span>
+                            </td>
+
+                            <td>
+
+                                {% if ticket.prioridad == 'ALTA' %}
+                                    <span class="badge rounded-pill px-3 py-2"
+                                          style="background:#fde8e8;color:#c62828;">
+                                        Alta
+                                    </span>
+
+                                {% elif ticket.prioridad == 'MEDIA' %}
+                                    <span class="badge rounded-pill px-3 py-2"
+                                          style="background:#fff1d6;color:#a56600;">
+                                        Media
+                                    </span>
+
+                                {% else %}
+                                    <span class="badge rounded-pill px-3 py-2"
+                                          style="background:#e2f5e9;color:#21804a;">
+                                        {{ ticket.get_prioridad_display }}
+                                    </span>
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if ticket.estado == 'ABIERTO' %}
+
+                                    <span class="badge rounded-pill px-3 py-2"
+                                          style="background:#fde8e8;color:#c62828;">
+                                        <i class="bi bi-circle-fill me-1"
+                                           style="font-size:7px;"></i>
+                                        Abierto
+                                    </span>
+
+                                {% elif ticket.estado == 'EN_PROCESO' %}
+
+                                    <span class="badge rounded-pill px-3 py-2"
+                                          style="background:#fff1d6;color:#a56600;">
+                                        <i class="bi bi-circle-fill me-1"
+                                           style="font-size:7px;"></i>
+                                        En proceso
+                                    </span>
+
+                                {% elif ticket.estado == 'RESUELTO' %}
+
+                                    <span class="badge rounded-pill px-3 py-2"
+                                          style="background:#e2f5e9;color:#21804a;">
+                                        <i class="bi bi-circle-fill me-1"
+                                           style="font-size:7px;"></i>
+                                        Resuelto
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge rounded-pill px-3 py-2"
+                                          style="background:#e9ecef;color:#495057;">
+                                        Cerrado
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="4" class="text-center py-5">
+
+                                <i class="bi bi-inbox fs-1 text-muted"></i>
+
+                                <p class="fw-semibold mt-3 mb-1">
+                                    No hay incidencias registradas
+                                </p>
+
+                                <small class="text-muted">
+                                    Cuando se registren nuevos tickets aparecerán aquí.
+                                </small>
+
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Pie informativo -->
+    <div class="d-flex align-items-center gap-2 mt-4 text-muted">
+
+        <i class="bi bi-info-circle"></i>
+
+        <small>
+            Resumen de incidencias registradas en Help Desk.
+        </small>
+
+    </div>
+
+</div>
+
+{% endblock %}
